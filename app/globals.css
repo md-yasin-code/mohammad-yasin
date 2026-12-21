@@ -154,3 +154,18 @@ body{
  body{animation:none!important}
  .hero-visual::before,.hero-visual::after{animation:none!important}
 }
+
+
+/* Hero-only moving grid: the square pattern now slowly travels upward */
+.hero-section .hero-grid{
+ background-position:0 0,0 0;
+ animation:hero-grid-rise 18s linear infinite;
+ will-change:background-position;
+}
+@keyframes hero-grid-rise{
+ from{background-position:0 0,0 0}
+ to{background-position:0 -140px,0 -140px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-section .hero-grid{animation:none!important}
+}
