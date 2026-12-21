@@ -72,3 +72,31 @@ a.contact-detail-card:hover{border-color:#76f2e36b;transform:translateY(-3px)}
 .contact-socials a:hover{color:var(--cyan)}
 .contact-section .section-label{max-width:1080px;margin-left:auto;margin-right:auto}
 @media(max-width:760px){.contact-layout{grid-template-columns:1fr;gap:42px}.contact-copy h2{font-size:clamp(50px,12vw,76px)}.contact-detail-card{padding:18px}.contact-detail-card strong{font-size:14px}.contact-section{text-align:left}.contact-section .section-label{margin-bottom:45px}}
+
+
+/* Personal portrait-led hero */
+.hero-visual{position:absolute;z-index:1;right:7.5%;top:50%;transform:translateY(-49%);width:min(35vw,430px);aspect-ratio:4/5;isolation:isolate}
+.hero-portrait{position:absolute;inset:4% 5% 7%;overflow:hidden;border:1px solid #ffffff30;border-radius:8px;background:#08090c;box-shadow:0 28px 90px #000b,0 0 65px #76f2e31a}
+.hero-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 64%,#080a0fe8 100%),linear-gradient(90deg,#080a0f24,transparent 35%);pointer-events:none}
+.hero-portrait-image{object-fit:cover;object-position:center 24%;filter:grayscale(1);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero-visual:hover .hero-portrait-image{transform:scale(1.035)}
+.portrait-orbit{position:absolute;inset:0;border-color:#76f2e33b;z-index:-1;pointer-events:none}
+.portrait-orbit.ring-small{inset:13%;border-color:#9a82ff40}
+.hero-visual .orbit-chip{z-index:2;box-shadow:0 12px 35px #0008}
+.hero-visual .orbit-one{top:17%;left:-5%}
+.hero-visual .orbit-two{right:-7%;top:42%}
+.hero-visual .orbit-three{bottom:15%;left:-8%}
+.portrait-caption{position:absolute;right:7%;bottom:1%;display:flex;align-items:center;gap:8px;color:#9da4b0;font:8px var(--mono);letter-spacing:1.3px}
+.portrait-caption i{width:3px;height:3px;border-radius:50%;background:var(--cyan)}
+@media(max-width:1050px) and (min-width:761px){.hero-content{width:60%}.hero-visual{right:4%;width:34vw}.hero-title{font-size:clamp(72px,9vw,125px)}}
+@media(max-width:760px){
+ .hero-section{min-height:1050px;display:flex;flex-direction:column;align-items:stretch}
+ .hero-content{width:100%}
+ .hero-visual{position:relative;top:auto;right:auto;transform:none;align-self:flex-end;width:min(58vw,260px);margin:34px 7% 34px 0}
+ .hero-portrait{inset:4% 5% 7%}
+ .hero-visual .orbit-one{left:-12%}
+ .hero-visual .orbit-two{right:-12%}
+ .hero-visual .orbit-three{left:-15%}
+ .portrait-caption{font-size:7px;right:0}
+}
+@media(max-width:420px){.hero-section{min-height:1080px}.hero-visual{width:min(62vw,235px);margin-right:6%}.hero-visual .orbit-chip{padding:7px 8px;font-size:7px}}
