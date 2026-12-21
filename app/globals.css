@@ -100,3 +100,57 @@ a.contact-detail-card:hover{border-color:#76f2e36b;transform:translateY(-3px)}
  .portrait-caption{font-size:7px;right:0}
 }
 @media(max-width:420px){.hero-section{min-height:1080px}.hero-visual{width:min(62vw,235px);margin-right:6%}.hero-visual .orbit-chip{padding:7px 8px;font-size:7px}}
+
+
+/* Subtle animated ambient gradient */
+body{
+ background-color:var(--bg);
+ background-image:
+  radial-gradient(ellipse at 78% 18%,rgba(74,190,181,.13),transparent 34%),
+  radial-gradient(ellipse at 18% 42%,rgba(112,91,190,.10),transparent 38%),
+  radial-gradient(ellipse at 72% 82%,rgba(74,190,181,.075),transparent 36%),
+  linear-gradient(135deg,#090a0f 0%,#0b0e15 48%,#090a0f 100%);
+ background-size:160% 160%,180% 180%,170% 170%,100% 100%;
+ background-position:0% 0%,100% 30%,30% 100%,center;
+ animation:ambient-gradient-drift 26s ease-in-out infinite alternate;
+}
+@keyframes ambient-gradient-drift{
+ 0%{background-position:0% 0%,100% 30%,30% 100%,center}
+ 50%{background-position:55% 35%,35% 75%,85% 20%,center}
+ 100%{background-position:100% 70%,0% 100%,15% 0%,center}
+}
+/* Soft monochrome-friendly halo behind the portrait */
+.hero-visual::before{
+ content:"";
+ position:absolute;
+ z-index:-2;
+ inset:-15% -20%;
+ border-radius:50%;
+ background:
+  radial-gradient(ellipse at 50% 46%,rgba(220,232,238,.20) 0%,rgba(118,242,227,.15) 24%,rgba(118,242,227,.075) 43%,rgba(154,130,255,.055) 59%,transparent 73%);
+ filter:blur(38px);
+ opacity:.82;
+ transform:scale(.96);
+ animation:portrait-halo-breathe 8s ease-in-out infinite alternate;
+ pointer-events:none;
+}
+.hero-visual::after{
+ content:"";
+ position:absolute;
+ z-index:-2;
+ inset:-7% -9%;
+ border:1px solid rgba(210,226,230,.10);
+ border-radius:48% 52% 46% 54%;
+ box-shadow:0 0 45px rgba(118,242,227,.055),inset 0 0 40px rgba(118,242,227,.035);
+ animation:portrait-halo-rotate 34s linear infinite;
+ pointer-events:none;
+}
+@keyframes portrait-halo-breathe{
+ 0%{opacity:.58;transform:scale(.92)}
+ 100%{opacity:.95;transform:scale(1.08)}
+}
+@keyframes portrait-halo-rotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important}
+ .hero-visual::before,.hero-visual::after{animation:none!important}
+}
