@@ -48,7 +48,7 @@ The website is deployed separately from this source repository. The live link ab
 
 <p align="center">
   <a href="https://mohammadyasin.vercel.app" target="_blank">
-    <img src="https://image.thum.io/get/width/1400/crop/850/noanimate/https://mohammadyasin.vercel.app" alt="Mohammad Yasin portfolio — live website preview" width="100%" />
+    <img src="https://image.thum.io/get/width/1400/crop/850/wait/10/noanimate/https://mohammadyasin.vercel.app" alt="Mohammad Yasin portfolio — live website preview" width="100%" />
   </a>
 </p>
 
@@ -56,7 +56,7 @@ The website is deployed separately from this source repository. The live link ab
 
 ## Selected Projects
 
-The portfolio highlights a selection of web platforms, business websites, and product concepts. Open any project to explore its live experience.
+The portfolio highlights a selection of web platforms and business websites. Preview images use a larger capture width and a longer page-settling delay to reduce incomplete first-frame captures. Open any project to explore its live experience.
 
 <table>
   <tr>
@@ -70,7 +70,7 @@ The portfolio highlights a selection of web platforms, business websites, and pr
     </td>
     <td width="50%" valign="top">
       <a href="https://nextit-bd.web.app">
-        <img src="https://image.thum.io/get/width/900/crop/560/noanimate/https://nextit-bd.web.app" alt="NEXTit-BD website preview" width="100%" />
+        <img src="https://image.thum.io/get/width/1200/crop/720/wait/10/noanimate/https://nextit-bd.web.app/" alt="NEXTit-BD website preview" width="100%" />
       </a>
       <strong>02 · NEXTit-BD</strong><br/>
       A digital services identity for web development, IT support, and practical business solutions.<br/>
@@ -80,7 +80,7 @@ The portfolio highlights a selection of web platforms, business websites, and pr
   <tr>
     <td width="50%" valign="top">
       <a href="https://bangladesh-visit.web.app">
-        <img src="https://image.thum.io/get/width/900/crop/560/noanimate/https://bangladesh-visit.web.app" alt="Bangladesh Visits website preview" width="100%" />
+        <img src="https://image.thum.io/get/width/1200/crop/720/wait/10/noanimate/https://bangladesh-visit.web.app/" alt="Bangladesh Visits website preview" width="100%" />
       </a>
       <strong>03 · Bangladesh Visits</strong><br/>
       A travel-focused project presenting destinations and places to explore across Bangladesh.<br/>
@@ -88,7 +88,7 @@ The portfolio highlights a selection of web platforms, business websites, and pr
     </td>
     <td width="50%" valign="top">
       <a href="https://padma-restaurants.web.app">
-        <img src="https://image.thum.io/get/width/900/crop/560/noanimate/https://padma-restaurants.web.app" alt="Padma Restaurants website preview" width="100%" />
+        <img src="https://image.thum.io/get/width/1200/crop/720/wait/10/noanimate/https://padma-restaurants.web.app/" alt="Padma Restaurants website preview" width="100%" />
       </a>
       <strong>04 · Padma Restaurants</strong><br/>
       A restaurant-focused digital experience for presenting dining information clearly and accessibly.<br/>
@@ -98,7 +98,7 @@ The portfolio highlights a selection of web platforms, business websites, and pr
   <tr>
     <td width="50%" valign="top">
       <a href="https://dokan-bd.web.app">
-        <img src="https://image.thum.io/get/width/900/crop/560/noanimate/https://dokan-bd.web.app" alt="Dokan BD website preview" width="100%" />
+        <img src="https://image.thum.io/get/width/1200/crop/720/wait/10/noanimate/https://dokan-bd.web.app/" alt="Dokan BD website preview" width="100%" />
       </a>
       <strong>05 · Dokan BD</strong><br/>
       A Bangladesh-focused online shopping project with a dedicated web presence.<br/>
@@ -106,7 +106,7 @@ The portfolio highlights a selection of web platforms, business websites, and pr
     </td>
     <td width="50%" valign="top">
       <a href="https://saeed-it.web.app">
-        <img src="https://image.thum.io/get/width/900/crop/560/noanimate/https://saeed-it.web.app" alt="SAEED IT website preview" width="100%" />
+        <img src="https://image.thum.io/get/width/1200/crop/720/wait/10/noanimate/https://saeed-it.web.app/" alt="SAEED IT website preview" width="100%" />
       </a>
       <strong>06 · SAEED IT</strong><br/>
       An IT and digital solutions platform showcasing technology-focused business offerings.<br/>
@@ -115,7 +115,7 @@ The portfolio highlights a selection of web platforms, business websites, and pr
   </tr>
 </table>
 
-<sub>Project previews are requested from live URLs through an external screenshot service. Availability and appearance can vary if a project is offline or its design changes. EliteGadgets is presented on the portfolio as an experimental concept, so it is not listed as a live demo here.</sub>
+<sub>Project previews are generated from the live websites using an external screenshot service with a 10-second settling delay and animation suppression. Some highly dynamic sections may still vary between captures. If a preview does not load, use its direct live-site link. EliteGadgets is presented on the portfolio as an experimental concept, so it is not listed as a live demo here.</sub>
 
 ## Key Features
 
