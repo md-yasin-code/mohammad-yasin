@@ -179,6 +179,7 @@ mohammad-yasin/
 │   └── globals.css      # Global styles and responsive design
 ├── components/
 │   ├── interactive-terminal.tsx
+│   ├── motion-experience.tsx
 │   └── smooth-scroll.tsx
 ├── public/              # Static assets
 ├── package.json
