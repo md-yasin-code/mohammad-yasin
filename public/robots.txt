@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohammadyasin-bd.web.app/sitemap.xml
+Sitemap: https://mohammadyasin.vercel.app/sitemap.xml
