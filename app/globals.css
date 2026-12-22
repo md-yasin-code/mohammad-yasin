@@ -503,3 +503,27 @@ html[data-returning-home="true"] .preview-certificate{animation:none!important;o
 @media(prefers-reduced-motion:reduce){
   .preview-certificate{animation:none!important;opacity:1}
 }
+
+
+/* Sequential slide-in for the actual certificate archive cards */
+.certificate-grid .certificate-card{
+  opacity:0;
+  translate:36px 0;
+  animation:certificate-card-slide-in .72s cubic-bezier(.2,.78,.25,1) both;
+}
+.certificate-grid .certificate-card:nth-child(1){animation-delay:0s}
+.certificate-grid .certificate-card:nth-child(2){animation-delay:2.4s}
+.certificate-grid .certificate-card:nth-child(3){animation-delay:4.8s}
+.certificate-grid .certificate-card:nth-child(4){animation-delay:7.2s}
+.certificate-grid .certificate-card:nth-child(5){animation-delay:9.6s}
+.certificate-grid .certificate-card:nth-child(6){animation-delay:12s}
+.certificate-grid .certificate-card:nth-child(7){animation-delay:14.4s}
+.certificate-grid .certificate-card:nth-child(8){animation-delay:16.8s}
+.certificate-grid .certificate-card:nth-child(9){animation-delay:19.2s}
+@keyframes certificate-card-slide-in{
+  from{opacity:0;translate:36px 0}
+  to{opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .certificate-grid .certificate-card{opacity:1;translate:none;animation:none!important}
+}
