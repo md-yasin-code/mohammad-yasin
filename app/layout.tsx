@@ -3,6 +3,87 @@ import "./globals.css";
 import SmoothScroll from "@/components/smooth-scroll";
 import MotionExperience from "@/components/motion-experience";
 import SiteNavigation from "@/components/site-navigation";
-export const metadata: Metadata = { metadataBase: new URL("https://mohammadyasin-bd.web.app"), title: "Mohammad Yasin — Developer & Creative Technologist", applicationName: "Mohammad Yasin Portfolio", authors: [{ name: "Mohammad Yasin", url: "https://github.com/md-yasin-code" }], creator: "Mohammad Yasin", publisher: "Mohammad Yasin", description: "Mohammad Yasin is a full-stack web developer, founder of SAEED IT / NEXTit-BD, and a BBA Accounting student from Dhaka, Bangladesh.", keywords: ["Mohammad Yasin","md-yasin-code","GitHub","Full-stack developer","NEXTit-BD","SAEED IT","Bangladesh web developer","Portfolio"], alternates: { canonical: "/" }, icons: { icon: [{ url: "/assets/images/yasin1.png", type: "image/png" }], apple: [{ url: "/assets/images/yasin1.png" }] }, robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }, openGraph: { images: [{ url: "/assets/images/yasin1.png", width: 1024, height: 1024, alt: "Mohammad Yasin" }], title: "Mohammad Yasin — Building digital experiences", description: "Full-stack developer, entrepreneur, and lifelong learner.", type: "website", url: "https://mohammadyasin-bd.web.app/", siteName: "Mohammad Yasin Portfolio" }, twitter: { card: "summary_large_image", images: ["/assets/images/yasin1.png"], title: "Mohammad Yasin — Developer & Creative Technologist", description: "Full-stack developer building useful digital products in Bangladesh." } };
+
+const siteUrl = "https://mohammadyasin.vercel.app";
+const personSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": siteUrl + "/#person",
+      name: "Mohammad Yasin",
+      alternateName: ["Mohammad Yasin Developer", "Mohammad Yasin Bangladesh"],
+      image: siteUrl + "/assets/images/yasin1.png",
+      url: siteUrl + "/",
+      jobTitle: "Full-stack Web Developer",
+      description: "Full-stack web developer and digital product builder based in Dhaka, Bangladesh.",
+      sameAs: ["https://github.com/md-yasin-code", "https://nextit-bd.web.app/"],
+      knowsAbout: ["Web development", "React", "Next.js", "TypeScript", "Firebase", "Search engine optimization"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      name: "Mohammad Yasin — Developer & Digital Builder",
+      url: siteUrl + "/",
+      inLanguage: "en",
+      publisher: { "@id": siteUrl + "/#person" }
+    }
+  ]
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Mohammad Yasin | Full-Stack Developer & Digital Builder",
+    template: "%s | Mohammad Yasin"
+  },
+  applicationName: "Mohammad Yasin Portfolio",
+  authors: [{ name: "Mohammad Yasin", url: siteUrl }],
+  creator: "Mohammad Yasin",
+  publisher: "Mohammad Yasin",
+  description: "Mohammad Yasin is a full-stack web developer and digital product builder from Dhaka, Bangladesh. Explore selected projects, technical skills, experience, and learning credentials.",
+  keywords: [
+    "Mohammad Yasin", "Mohammad Yasin developer", "Mohammad Yasin Bangladesh",
+    "Bangladesh web developer", "Full-stack developer Bangladesh", "Next.js developer",
+    "React developer", "TypeScript developer", "Web application developer", "NEXTit-BD"
+  ],
+  alternates: { canonical: "/" },
+  icons: {
+    icon: [{ url: "/assets/images/yasin1.png", type: "image/png" }],
+    apple: [{ url: "/assets/images/yasin1.png" }]
+  },
+  robots: {
+    index: true, follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 }
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl + "/",
+    siteName: "Mohammad Yasin Portfolio",
+    title: "Mohammad Yasin | Full-Stack Developer & Digital Builder",
+    description: "Selected web projects, digital products, experience, and learning credentials by Mohammad Yasin.",
+    locale: "en_US",
+    images: [{ url: "/assets/images/yasin1.png", width: 1024, height: 1024, alt: "Mohammad Yasin — Full-stack developer" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mohammad Yasin | Full-Stack Developer",
+    description: "Full-stack developer and digital product builder from Bangladesh.",
+    images: ["/assets/images/yasin1.png"]
+  }
+};
+
 export const viewport: Viewport = { themeColor: "#090a0f", colorScheme: "light dark" };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Mohammad Yasin", alternateName: ["Mohammad Yasin Developer", "Mohammad Yasin Bangladesh"], image: "https://mohammadyasin-bd.web.app/assets/images/yasin1.png", url: "https://mohammadyasin-bd.web.app/", jobTitle: "Full-stack Web Developer", sameAs: ["https://github.com/md-yasin-code", "https://nextit-bd.web.app/"], knowsAbout: ["Web development", "React", "Next.js", "Firebase", "SEO"] })}} /><SiteNavigation /><MotionExperience /><SmoothScroll>{children}</SmoothScroll></body></html>; }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        <SiteNavigation />
+        <MotionExperience />
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
+    </html>
+  );
+}
