@@ -192,7 +192,7 @@ mohammad-yasin/
 
 For project inquiries, collaborations, or professional conversations:
 
-- **Email:** [resumecraff@gmail.com](mailto:resumecraff@gmail.com)
+- **Email:** [resumecraff@gmail.com](mailto:mohammad.yasin.dev@gmail.com)
 - **Location:** Dhaka, Bangladesh
 - **GitHub:** [github.com/md-yasin-code](https://github.com/md-yasin-code)
 - **Business:** [NEXTit-BD](https://nextit-bd.web.app/)
