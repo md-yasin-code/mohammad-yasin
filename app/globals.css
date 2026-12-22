@@ -486,3 +486,20 @@ html[data-theme="light"] .preview-certificate>span{color:#344b53}
 /* Three-second branded intro: retain the loader until page state releases it. */
 .portfolio-loader{animation:loader-exit .4s cubic-bezier(.7,0,.2,1) 2.6s forwards}
 .loader-track i{animation:loader-travel 2.75s cubic-bezier(.5,0,.2,1) forwards}
+
+/* Shared persistent navigation and one-time certificate stack entrance */
+.site-header{position:fixed!important;top:14px!important;left:50%!important;transform:translateX(-50%)!important;z-index:1000!important}
+.certificates-page{padding-top:1px}
+.certificates-hero{padding-top:112px}
+.preview-certificate{opacity:0;animation:certificate-stack-enter 320ms cubic-bezier(.2,.78,.25,1) both}
+.preview-certificate-1{animation-delay:0ms}
+.preview-certificate-2{animation-delay:105ms}
+.preview-certificate-3{animation-delay:210ms}
+@keyframes certificate-stack-enter{
+  from{opacity:0;transform:translate3d(0,22px,0) scale(.96)}
+  to{opacity:1}
+}
+html[data-returning-home="true"] .preview-certificate{animation:none!important;opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .preview-certificate{animation:none!important;opacity:1}
+}
