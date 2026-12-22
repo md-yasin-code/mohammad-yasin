@@ -242,8 +242,8 @@ html[data-theme="light"] .menu-toggle{background:#ffffffa8;border-color:#26384a2
 .trigger-icon span:last-child{transform:rotate(90deg)}
 .trigger-open{transform:rotate(180deg);border-color:var(--cyan)}
 .trigger-open span:last-child{transform:rotate(0)}
-.contact-form-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
-.contact-form-panel.form-visible{grid-template-rows:1fr;opacity:1}
+.contact-form-panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease,visibility .42s}
+.contact-form-panel.form-visible{grid-template-rows:1fr;opacity:1;visibility:visible}
 .contact-form-panel>.contact-form{min-height:0;overflow:hidden}
 .contact-form{padding:0 25px 25px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
