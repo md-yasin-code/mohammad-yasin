@@ -29,7 +29,7 @@ export default function SiteNavigation() {
   };
 
   const sectionHref = (name: string) => pathname === "/" ? `#${name.toLowerCase()}` : `/#${name.toLowerCase()}`;
-  const returnHome = () => { document.documentElement.dataset.returningHome = "true"; setMenuOpen(false); };
+  const returnHome = () => { if (pathname !== "/") document.documentElement.dataset.returningHome = "true"; setMenuOpen(false); };
 
   return (
     <header className="site-header">
