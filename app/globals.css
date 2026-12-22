@@ -262,3 +262,62 @@ html[data-theme="light"] .contact-form label{color:#596273}
 html[data-theme="light"] .contact-form input,html[data-theme="light"] .contact-form textarea{background:#ffffffc9;color:#1d2938;border-color:#20364a28}
 @media(max-width:600px){.contact-form-trigger{padding:19px}.contact-form{padding:0 18px 20px}.form-grid{grid-template-columns:1fr;gap:14px}.contact-form-trigger strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.portfolio-loader,.portfolio-loader>i::after{animation:none}.portfolio-loader{display:none}.contact-form-panel,.trigger-icon,.trigger-icon span{transition:none!important}}
+
+
+/* Hero grid: clearer contrast and a continuous upward scan, confined to the hero */
+.hero-grid{
+ opacity:1;
+ background-image:
+  linear-gradient(rgba(151,224,222,.105) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(151,224,222,.105) 1px,transparent 1px);
+ background-size:70px 70px;
+ mask-image:linear-gradient(to bottom,rgba(0,0,0,.18),#000 12%,#000 76%,transparent 100%);
+ -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.18),#000 12%,#000 76%,transparent 100%);
+}
+.hero-grid::after{
+ content:"";position:absolute;left:0;right:0;bottom:-72%;height:72%;
+ pointer-events:none;filter:none;
+ background:linear-gradient(to top,transparent 0%,rgba(86,202,194,.035) 22%,rgba(100,226,215,.19) 48%,rgba(142,128,224,.105) 65%,transparent 100%);
+ transform:translate3d(0,0,0);animation:hero-grid-rise 7.5s linear infinite;
+}
+@keyframes hero-grid-rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-240%,0)}}
+html[data-theme="light"] .hero-grid{background-image:linear-gradient(rgba(8,127,121,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(8,127,121,.10) 1px,transparent 1px)}
+html[data-theme="light"] .hero-grid::after{background:linear-gradient(to top,transparent,rgba(8,127,121,.045) 22%,rgba(8,127,121,.15) 48%,rgba(112,83,200,.09) 65%,transparent)}
+/* Keep hero rendering inexpensive on phones and lower-powered devices */
+.hero-glow{filter:none;opacity:.75;background:radial-gradient(circle,rgba(54,178,173,.12),transparent 68%)}
+.glow-b{background:radial-gradient(circle,rgba(119,87,210,.12),transparent 68%)}
+.hero-visual::before,.hero-visual::after{display:none!important}
+.orbit-ring,.orbit-chip{animation:none!important}
+.hero-portrait-image{transition:none}
+.ambient-grain,.cursor-aura,.cursor-dot{display:none!important}
+.project-card,.interest-card{backface-visibility:visible}
+@media(max-width:760px){.hero-grid::after{animation-duration:9s}.hero-glow{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.hero-grid::after{animation:none!important}}
+
+/* Branded preloader: compact SVG-like emblem, pure CSS and no external assets */
+.portfolio-loader{
+ position:fixed;z-index:2000;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:16px;background:#090a0f;color:#f2f0e9;
+ animation:loader-exit .55s cubic-bezier(.7,0,.2,1) 1.05s forwards;pointer-events:none;
+}
+.loader-emblem{position:relative;width:76px;height:76px;display:grid;place-items:center}
+.loader-emblem>span{font:700 42px/.9 var(--display);letter-spacing:-6px;transform:translateX(-2px)}
+.loader-emblem>span>span{color:var(--cyan)}
+.loader-emblem i{position:absolute;inset:0;border:1px solid rgba(118,242,227,.32);border-radius:50%;animation:loader-orbit 2s linear infinite}
+.loader-emblem i:nth-of-type(2){inset:9px;border-color:rgba(154,130,255,.35);animation-direction:reverse;animation-duration:3s}
+.loader-emblem b{position:absolute;top:4px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+@keyframes loader-orbit{to{transform:rotate(360deg)}}
+.loader-name{margin:0;font:600 10px var(--mono);letter-spacing:2.2px}
+.portfolio-loader small{font:8px var(--mono);letter-spacing:1.3px;color:#8993a0}
+.loader-track{width:138px;height:2px;margin-top:6px;background:#ffffff20;overflow:hidden}
+.loader-track i{display:block;width:45%;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));animation:loader-travel .9s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes loader-travel{from{transform:translateX(-110%)}to{transform:translateX(230%)}}
+@keyframes loader-exit{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.portfolio-loader{display:none!important}.loader-emblem i,.loader-track i{animation:none!important}}
+
+/* Keep the enquiry panel directly beneath the email action in the left contact column */
+.contact-copy .contact-form-shell{width:100%;max-width:100%;margin:30px 0 0}
+.contact-copy .contact-form-trigger{padding:18px 20px}
+.contact-copy .contact-form{padding:0 20px 20px}
+.contact-copy .form-grid{grid-template-columns:1fr 1fr}
+@media(max-width:760px){.contact-copy .contact-form-shell{margin-top:24px}.contact-copy .form-grid{grid-template-columns:1fr}}
