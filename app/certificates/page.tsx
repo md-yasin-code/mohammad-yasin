@@ -56,7 +56,7 @@ export default function CertificatesPage() {
               <span className="empty-eyebrow"><BookOpen size={14} /> THE LEARNING ARCHIVE</span>
               <h3>Every skill has a story.</h3>
               <p>Certificates and course records will appear here as they are added. This space is being prepared for verified learning milestones.</p>
-              <Link href="/" className="button-primary" onClick={() => { document.documentElement.dataset.returningHome = "true"; }}>BACK TO HOME <ArrowUpRight size={15} /></Link>
+              <Link href="/" className="button-primary">BACK TO HOME <ArrowUpRight size={15} /></Link>
             </div>
           </div>
         )}
