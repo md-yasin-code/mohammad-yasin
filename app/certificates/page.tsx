@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Award, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Award, BookOpen, ExternalLink } from "lucide-react";
 import { certificates } from "./data";
 
 export const metadata: Metadata = {
@@ -13,11 +13,6 @@ export const metadata: Metadata = {
 export default function CertificatesPage() {
   return (
     <main className="certificates-page">
-      <header className="certificates-topbar">
-        <Link href="/" className="certificates-back"><ArrowLeft size={15} /> BACK TO PORTFOLIO</Link>
-        <span className="certificates-topmark">Y<span>.</span></span>
-        <span className="certificates-index">LEARNING ARCHIVE / 01</span>
-      </header>
       <section className="certificates-hero">
         <div className="certificates-orb" aria-hidden="true" />
         <p className="section-kicker"><Award size={14} /> LEARNING, GROWTH & CREDENTIALS</p>
@@ -61,14 +56,14 @@ export default function CertificatesPage() {
               <span className="empty-eyebrow"><BookOpen size={14} /> THE LEARNING ARCHIVE</span>
               <h3>Every skill has a story.</h3>
               <p>Certificates and course records will appear here as they are added. This space is being prepared for verified learning milestones.</p>
-              <Link href="/" className="button-primary">BACK TO HOME <ArrowUpRight size={15} /></Link>
+              <Link href="/" className="button-primary" onClick={() => { document.documentElement.dataset.returningHome = "true"; }}>BACK TO HOME <ArrowUpRight size={15} /></Link>
             </div>
           </div>
         )}
       </section>
       <footer className="certificates-footer">
         <span>MOHAMMAD YASIN / LEARNING ARCHIVE</span>
-        <Link href="/">RETURN TO PORTFOLIO <ArrowUpRight size={13} /></Link>
+        <Link href="/" onClick={() => { document.documentElement.dataset.returningHome = "true"; }}>RETURN TO PORTFOLIO <ArrowUpRight size={13} /></Link>
       </footer>
     </main>
   );
