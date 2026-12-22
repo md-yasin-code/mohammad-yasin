@@ -198,8 +198,8 @@ html[data-theme="light"] .project-type,html[data-theme="light"] .project-count,h
 .menu-toggle.is-open span:first-child{transform:translateY(3.75px) rotate(45deg)}
 .menu-toggle.is-open span:last-child{width:16px;margin-left:0;transform:translateY(-3.75px) rotate(-45deg)}
 .hero-grid{mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 78%,transparent 100%);opacity:.95}
-.hero-grid::after{content:"";position:absolute;left:0;right:0;top:-58%;height:48%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(118,242,227,.025) 28%,rgba(118,242,227,.16) 52%,rgba(154,130,255,.07) 68%,transparent);filter:blur(5px);transform:translate3d(0,0,0);animation:hero-grid-rise 9s linear infinite;will-change:transform}
-@keyframes hero-grid-rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,310%,0)}}
+.hero-grid::after{content:"";position:absolute;left:0;right:0;top:auto;bottom:-58%;height:48%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(118,242,227,.025) 28%,rgba(118,242,227,.16) 52%,rgba(154,130,255,.07) 68%,transparent);filter:blur(5px);transform:translate3d(0,0,0);animation:hero-grid-rise 9s linear infinite;will-change:transform}
+@keyframes hero-grid-rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-310%,0)}}
 .hero-title::before,.hero-title::after{display:none}
 .hero-section{isolation:isolate}
 .hero-content,.hero-visual,.scroll-cue,.hero-index{z-index:2}
