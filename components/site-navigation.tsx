@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Sun, Moon, ExternalLink } from "lucide-react";
 
-const sections = ["About", "Projects", "Journey", "Contact"];
+const sections = ["About", "Projects", "Journey", "Certificates", "Contact"];
 
 export default function SiteNavigation() {
   const pathname = usePathname();
