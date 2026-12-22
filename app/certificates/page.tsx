@@ -63,7 +63,7 @@ export default function CertificatesPage() {
       </section>
       <footer className="certificates-footer">
         <span>MOHAMMAD YASIN / LEARNING ARCHIVE</span>
-        <Link href="/" onClick={() => { document.documentElement.dataset.returningHome = "true"; }}>RETURN TO PORTFOLIO <ArrowUpRight size={13} /></Link>
+        <Link href="/">RETURN TO PORTFOLIO <ArrowUpRight size={13} /></Link>
       </footer>
     </main>
   );
