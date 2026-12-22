@@ -63,13 +63,13 @@ export const metadata: Metadata = {
     title: "Mohammad Yasin | Full-Stack Developer & Digital Builder",
     description: "Selected web projects, digital products, experience, and learning credentials by Mohammad Yasin.",
     locale: "en_US",
-    images: [{ url: "/assets/images/yasin1.png", width: 1024, height: 1024, alt: "Mohammad Yasin — Full-stack developer" }]
+    images: [{ url: "/images/og-image.jpg", alt: "Mohammad Yasin — Full-stack developer and digital builder" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "Mohammad Yasin | Full-Stack Developer",
     description: "Full-stack developer and digital product builder from Bangladesh.",
-    images: ["/assets/images/yasin1.png"]
+    images: [{ url: "/images/og-image.jpg", alt: "Mohammad Yasin — Full-stack developer and digital builder" }]
   }
 };
 
