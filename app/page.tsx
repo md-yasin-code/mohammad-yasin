@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Image from "next/image";
-import {ArrowDown,ArrowUpRight,Code2,Cpu,Github,Layers3,Menu,X,Sun,Moon,Mail,Phone,MapPin,ExternalLink} from "lucide-react";
+import {ArrowDown,ArrowUpRight,Code2,Cpu,Github,Layers3,Sun,Moon,Mail,MapPin,ExternalLink} from "lucide-react";
 import {gsap} from "gsap";
 import InteractiveTerminal from "@/components/interactive-terminal";
 const orbit=[{label:"NEXT.JS",icon:Code2,cls:"orbit-one"},{label:"REACT",icon:Layers3,cls:"orbit-two"},{label:"FIREBASE",icon:Cpu,cls:"orbit-three"}];
