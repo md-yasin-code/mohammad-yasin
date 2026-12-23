@@ -47,6 +47,9 @@ export const metadata: Metadata = {
     "Bangladesh web developer", "Full-stack developer Bangladesh", "Next.js developer",
     "React developer", "TypeScript developer", "Web application developer", "NEXTit-BD"
   ],
+  verification: {
+    google: "3Y0xFqRjwXPVYK0mcqHHB4cUgm1kVCmAceDeSKIx9gY"
+  },
   alternates: { canonical: "/" },
   icons: {
     icon: [{ url: "/assets/images/yasin1.png", type: "image/png" }],
