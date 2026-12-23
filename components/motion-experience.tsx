@@ -1,4 +1,6 @@
 "use client";
+
+// Scroll-triggered motion is scoped and reverted on unmount.
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
