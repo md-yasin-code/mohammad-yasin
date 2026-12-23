@@ -91,28 +91,7 @@ export default function MotionExperience() {
         );
       }
 
-      const certificateCards = gsap.utils.toArray<HTMLElement>(".preview-certificate");
-      if (certificateCards.length) {
-        gsap.fromTo(
-          certificateCards,
-          { y: 26, opacity: 0, rotate: (index) => (index - 1) * 5, scale: 0.94 },
-          {
-            y: 0,
-            opacity: 1,
-            rotate: (index) => (index - 1) * 2,
-            scale: 1,
-            duration: 0.9,
-            stagger: 0.14,
-            ease: "back.out(1.45)",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: ".certificates-preview-art",
-              start: "top 88%",
-              once: true
-            }
-          }
-        );
-      }
+
     });
 
     return () => ctx.revert();
