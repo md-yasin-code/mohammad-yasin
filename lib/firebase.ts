@@ -12,9 +12,6 @@ const firebaseConfig = {
   measurementId: "G-HY5B6LLHF2",
 };
 
-if (!firebaseConfig.apiKey) {
-  throw new Error("Firebase configuration missing: set NEXT_PUBLIC_FIREBASE_API_KEY in the deployment environment.");
-}
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
