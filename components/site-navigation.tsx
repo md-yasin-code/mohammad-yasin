@@ -43,6 +43,7 @@ export default function SiteNavigation() {
             <span>0{index + 1}</span>{name}
           </a>
         ))}
+        <Link className="cv-nav-link" href="/cv" onClick={() => setMenuOpen(false)}><span>06</span>CV <ArrowUpRight size={13} /></Link>
         <a className="mobile-nav-link" href="https://github.com/md-yasin-code" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
           GITHUB <ExternalLink size={13} />
         </a>
