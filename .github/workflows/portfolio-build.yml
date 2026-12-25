@@ -23,5 +23,5 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build Next.js application
         env:
-          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_API_KEY: ci-build-placeholder
         run: npm run build
