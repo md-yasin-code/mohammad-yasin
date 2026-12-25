@@ -22,4 +22,6 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build Next.js application
+        env:
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
         run: npm run build
