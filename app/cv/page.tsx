@@ -91,15 +91,15 @@ export default function CvPage() {
 
         try {
           await saveDownload(details, result.user.uid);
-          setStatus("Google sign-in ও তথ্য সংরক্ষণ সফল হয়েছে। নিচের বাটনে CV ডাউনলোড করুন।");
+          setStatus("Google sign-in ও তথ্য সংরক্ষণ সফল হয়েছে।");
           setError(false);
         } catch (saveError) {
           const issue = firebaseErrorMessage(saveError);
           console.error("CV Firestore save failed after Google redirect:", saveError);
-          setStatus(`Google sign-in সফল, কিন্তু তথ্য সংরক্ষণ হয়নি (${issue.code})। ${issue.message} তবুও নিচের বাটনে CV ডাউনলোড করতে পারবেন।`);
+          setStatus(`তথ্য সংরক্ষণ ব্যর্থ হয়েছে (${issue.code})। ${issue.message} তথ্য Firestore-এ সফলভাবে জমা না হওয়া পর্যন্ত CV ডাউনলোড বন্ধ থাকবে।`);
           setError(true);
         }
-        setReadyToDownload(true);
+        setReadyToDownload(false);
       })
       .catch((authError) => {
         const issue = firebaseErrorMessage(authError);
@@ -118,12 +118,13 @@ export default function CvPage() {
     } catch (saveError) {
       const issue = firebaseErrorMessage(saveError);
       console.error("CV Firestore save failed:", saveError);
-      setStatus(`CV ডাউনলোড চালু করা হচ্ছে, তবে তথ্য সংরক্ষণ হয়নি (${issue.code})। ${issue.message}`);
+      setStatus(`তথ্য সংরক্ষণ ব্যর্থ হয়েছে (${issue.code})। ${issue.message} Firestore-এ সফলভাবে জমা না হওয়া পর্যন্ত CV ডাউনলোড বন্ধ থাকবে।`);
       setError(true);
-    } finally {
-      setReadyToDownload(true);
-      downloadCv();
+      setReadyToDownload(false);
+      throw saveError;
     }
+    setReadyToDownload(true);
+    downloadCv();
   };
 
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -149,10 +150,9 @@ export default function CvPage() {
     } catch (authError) {
       const issue = firebaseErrorMessage(authError);
       console.error("CV anonymous sign-in failed:", authError);
-      setStatus(`CV ডাউনলোড চালু করা হচ্ছে, তবে তথ্য সংরক্ষণের Authentication ধাপ ব্যর্থ হয়েছে (${issue.code})। ${issue.message}`);
+      setStatus(`Authentication ব্যর্থ হয়েছে (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ রাখা হয়েছে।`);
       setError(true);
-      setReadyToDownload(true);
-      downloadCv();
+      setReadyToDownload(false);
     } finally {
       setBusy(false);
     }
