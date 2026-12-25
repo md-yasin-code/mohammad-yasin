@@ -44,7 +44,6 @@ function firebaseErrorMessage(error: unknown) {
   const code = firebaseError?.code || "unknown";
   const messages: Record<string, string> = {
     "auth/operation-not-allowed": "Firebase Authentication-এ Anonymous sign-in চালু নেই। Firebase Console → Authentication → Sign-in method থেকে এটি Enable করুন।",
-    "auth/unauthorized-domain": "এই ওয়েবসাইটের ডোমেইন Firebase Authentication-এর Authorized domains-এ যোগ করা নেই।",
     "auth/popup-blocked": "ব্রাউজার Google sign-in popup আটকে দিয়েছে। Redirect পদ্ধতিতে আবার চেষ্টা করুন।",
     "auth/popup-closed-by-user": "Google sign-in popup বন্ধ করা হয়েছে। আবার চেষ্টা করুন।",
     "auth/unauthorized-domain": "বর্তমান ডোমেইন Firebase Authentication-এর Authorized domains-এ যোগ করুন।",
@@ -249,11 +248,11 @@ export default function CvPage() {
             {busy ? "CONNECTING..." : "CONTINUE WITH GOOGLE"}
           </button>
 
-          {#if readyToDownload}
+          {readyToDownload && (
             <button className="button-primary cv-submit cv-ready-download" type="button" onClick={downloadCv}>
               <FileDown size={16}/> DOWNLOAD YOUR CV <ArrowUpRight size={15}/>
             </button>
-          {/if}
+          )}
           <p className="cv-status" role="status" aria-live="polite" data-error={error}>{status}</p>
           <p className="cv-privacy-note">Your details are used only to record CV downloads. Visitors cannot read other visitors’ records. Google sign-in supplies your name and email; it may not supply a phone number.</p>
         </section>
