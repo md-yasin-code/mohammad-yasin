@@ -121,7 +121,7 @@ export default function CvPage() {
       setStatus(`তথ্য সংরক্ষণ ব্যর্থ হয়েছে (${issue.code})। ${issue.message} Firestore-এ সফলভাবে জমা না হওয়া পর্যন্ত CV ডাউনলোড বন্ধ থাকবে।`);
       setError(true);
       setReadyToDownload(false);
-      throw saveError;
+      return;
     }
     setReadyToDownload(true);
     downloadCv();
