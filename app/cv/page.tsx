@@ -14,6 +14,7 @@ import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { getFirebaseServices } from "@/lib/firebase";
 
 const CV_FILE = "/assets/Mohammad_Yasin_Professional_CV_With_Photo.pdf";
+const CV_DETAILS_KEY = "cv-download-details";
 
 type DownloadDetails = {
   name: string;
@@ -32,13 +33,14 @@ function downloadCv() {
 }
 
 async function saveDownload(details: DownloadDetails, uid: string) {
-  const { db } = getFirebaseServices();
-  await addDoc(collection(db, "cv_downloads"), {
+  const { app, db } = getFirebaseServices();
+  const docRef = await addDoc(collection(db, "cv_downloads"), {
     ...details,
     uid,
     createdAt: serverTimestamp(),
     consentVersion: "2026-12-25",
   });
+  return { documentId: docRef.id, projectId: app.options.projectId };
 }
 
 function firebaseErrorMessage(error: unknown) {
@@ -109,18 +111,21 @@ export default function CvPage() {
           return;
         }
 
-        setStatus("Google sign-in সফল। এখন Firestore-এ তথ্য সংরক্ষণ করা হচ্ছে…");
-        await saveDownload({
-          name: user.displayName || "Google user",
-          email: user.email || "",
-          phone: user.phoneNumber || "",
-          method: "google",
-        }, user.uid);
+        const pendingDetails = window.sessionStorage.getItem(CV_DETAILS_KEY);
+        if (!pendingDetails) {
+          throw new Error("আপনার ফর্মের তথ্য পাওয়া যায়নি। অনুগ্রহ করে তিনটি তথ্য আবার লিখে Google দিয়ে চেষ্টা করুন।");
+        }
+        const details = JSON.parse(pendingDetails) as DownloadDetails;
+        setStatus("Google sign-in সফল। আপনার দেওয়া তিনটি তথ্য Firestore-এ সংরক্ষণ করা হচ্ছে…");
+        const saved = await saveDownload(details, user.uid);
 
+        window.sessionStorage.removeItem(CV_DETAILS_KEY);
         window.sessionStorage.removeItem("cv-download-consent");
-        setStatus("Google sign-in সফল এবং তথ্য Firestore-এ সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
+        console.info("CV details saved:", { projectId: saved.projectId, collection: "cv_downloads", documentId: saved.documentId });
+        setStatus("তথ্য Firestore-এ সংরক্ষিত হয়েছে (Project: " + saved.projectId + ", Record: …" + saved.documentId.slice(-6) + ")। CV ডাউনলোড শুরু হচ্ছে।");
         setError(false);
         setReadyToDownload(true);
+        downloadCv();
       } catch (authOrSaveError) {
         const issue = firebaseErrorMessage(authOrSaveError);
         console.error("Google redirect / Firestore save failed:", authOrSaveError);
@@ -138,10 +143,12 @@ export default function CvPage() {
 
   const saveAndContinue = async (details: DownloadDetails, uid: string) => {
     try {
-      await saveDownload(details, uid);
-      setStatus("তথ্য সফলভাবে Firestore-এ সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
+      const saved = await saveDownload(details, uid);
+      console.info("CV details saved:", { projectId: saved.projectId, collection: "cv_downloads", documentId: saved.documentId });
+      setStatus("তথ্য Firestore-এ সংরক্ষিত হয়েছে (Project: " + saved.projectId + ", Record: …" + saved.documentId.slice(-6) + ")। CV ডাউনলোড শুরু হচ্ছে।");
       setError(false);
       setReadyToDownload(true);
+      downloadCv();
     } catch (saveError) {
       const issue = firebaseErrorMessage(saveError);
       console.error("CV Firestore save failed:", saveError);
@@ -195,9 +202,16 @@ export default function CvPage() {
       return;
     }
 
+    const details: DownloadDetails = { name: name.trim(), email: email.trim().toLowerCase(), phone: phone.trim(), method: "google" };
+    if (!details.name || !details.email || !details.phone) {
+      setStatus("Google দিয়ে চালিয়ে যাওয়ার আগে নাম, ইমেইল ও ফোন নম্বর—তিনটি ঘরই পূরণ করুন।");
+      setError(true);
+      return;
+    }
     setBusy(true);
     try {
       const { auth, googleProvider } = getFirebaseServices();
+      window.sessionStorage.setItem(CV_DETAILS_KEY, JSON.stringify(details));
       window.sessionStorage.setItem("cv-download-consent", "yes");
 
       // Prefer popup on mobile and desktop. Firebase documents redirect-flow
@@ -216,14 +230,11 @@ export default function CvPage() {
       }
 
       window.sessionStorage.removeItem("cv-download-consent");
-      await saveAndContinue({
-        name: result.user.displayName || "Google user",
-        email: result.user.email || "",
-        phone: result.user.phoneNumber || "",
-        method: "google",
-      }, result.user.uid);
+      window.sessionStorage.removeItem(CV_DETAILS_KEY);
+      await saveAndContinue(details, result.user.uid);
     } catch (authError) {
       window.sessionStorage.removeItem("cv-download-consent");
+      window.sessionStorage.removeItem(CV_DETAILS_KEY);
       const issue = firebaseErrorMessage(authError);
       console.error("Google sign-in failed:", authError);
       setStatus(`Google sign-in ব্যর্থ (${issue.code})। ${issue.message}`);
