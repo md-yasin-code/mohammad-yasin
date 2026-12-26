@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, FileDown, ShieldCheck } from "lucide-react";
 import {
   getRedirectResult,
+  onAuthStateChanged,
   signInAnonymously,
   signInWithPopup,
   signInWithRedirect,
@@ -76,47 +77,63 @@ export default function CvPage() {
     if (redirectHandled.current) return;
     redirectHandled.current = true;
 
-    Promise.resolve()
-      .then(() => getFirebaseServices().auth)
-      .then((auth) => getRedirectResult(auth))
-      .then(async (result) => {
-        if (!result) return;
-        setBusy(true);
+    const finishRedirectSignIn = async () => {
+      const pending = window.sessionStorage.getItem("cv-download-consent") === "yes";
+      if (!pending) return;
 
-        const accepted = window.sessionStorage.getItem("cv-download-consent") === "yes";
-        window.sessionStorage.removeItem("cv-download-consent");
-        if (!accepted) {
-          setStatus("Google sign-in হয়েছে, কিন্তু Privacy Notice-এর সম্মতি পাওয়া যায়নি। সম্মতি দিয়ে আবার চেষ্টা করুন।");
+      setBusy(true);
+      setStatus("Google sign-in যাচাই করা হচ্ছে…");
+      setError(false);
+
+      try {
+        const { auth } = getFirebaseServices();
+        const redirectResult = await getRedirectResult(auth);
+
+        // Wait for Firebase Auth to restore the signed-in user after redirect.
+        const restoredUser = await new Promise<import("firebase/auth").User | null>((resolve) => {
+          const unsubscribe = onAuthStateChanged(auth, (user) => {
+            unsubscribe();
+            resolve(user);
+          }, () => {
+            unsubscribe();
+            resolve(null);
+          });
+        });
+        const user = redirectResult?.user ?? restoredUser;
+
+        if (!user) {
+          window.sessionStorage.removeItem("cv-download-consent");
+          setStatus("Google পেজ থেকে ফিরে এসেছেন, কিন্তু Firebase-এ কোনো signed-in user পাওয়া যায়নি। Authentication redirect সম্পূর্ণ হয়নি। আবার Google দিয়ে চেষ্টা করুন।");
           setError(true);
+          setReadyToDownload(false);
           return;
         }
 
-        try {
-          await saveDownload({
-            name: result.user.displayName || "Google user",
-            email: result.user.email || "",
-            phone: result.user.phoneNumber || "",
-            method: "google",
-          }, result.user.uid);
-          setStatus("Google sign-in সফল এবং তথ্য Firestore-এ সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
-          setError(false);
-          setReadyToDownload(true);
-        } catch (saveError) {
-          const issue = firebaseErrorMessage(saveError);
-          console.error("CV Firestore save failed after Google redirect:", saveError);
-          setStatus(`তথ্য সংরক্ষণ ব্যর্থ (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ আছে।`);
-          setError(true);
-          setReadyToDownload(false);
-        }
-      })
-      .catch((authError) => {
-        const issue = firebaseErrorMessage(authError);
-        console.error("Google redirect sign-in failed:", authError);
-        setStatus(`Google sign-in ব্যর্থ (${issue.code})। ${issue.message}`);
+        setStatus("Google sign-in সফল। এখন Firestore-এ তথ্য সংরক্ষণ করা হচ্ছে…");
+        await saveDownload({
+          name: user.displayName || "Google user",
+          email: user.email || "",
+          phone: user.phoneNumber || "",
+          method: "google",
+        }, user.uid);
+
+        window.sessionStorage.removeItem("cv-download-consent");
+        setStatus("Google sign-in সফল এবং তথ্য Firestore-এ সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
+        setError(false);
+        setReadyToDownload(true);
+      } catch (authOrSaveError) {
+        const issue = firebaseErrorMessage(authOrSaveError);
+        console.error("Google redirect / Firestore save failed:", authOrSaveError);
+        setStatus(`Google sign-in বা তথ্য সংরক্ষণ ব্যর্থ (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ আছে।`);
         setError(true);
         setReadyToDownload(false);
-      })
-      .finally(() => setBusy(false));
+      } finally {
+        window.sessionStorage.removeItem("cv-download-consent");
+        setBusy(false);
+      }
+    };
+
+    void finishRedirectSignIn();
   }, []);
 
   const saveAndContinue = async (details: DownloadDetails, uid: string) => {
