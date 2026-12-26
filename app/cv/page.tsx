@@ -43,7 +43,9 @@ function firebaseErrorMessage(error: unknown) {
   const firebaseError = error as { code?: string; message?: string };
   const code = firebaseError?.code || "unknown";
   const messages: Record<string, string> = {
-    "auth/operation-not-allowed": "Firebase Authentication-এ Anonymous sign-in চালু নেই। Firebase Console → Authentication → Sign-in method থেকে এটি Enable করুন।",
+    "auth/api-key-not-valid": "Firebase API Key গ্রহণ করা হয়নি। Vercel → Project Settings → Environment Variables-এ NEXT_PUBLIC_FIREBASE_API_KEY-এর Value সঠিক Firebase Web App apiKey কি না যাচাই করে নতুন Production Deployment করুন।",
+    "auth/invalid-api-key": "Firebase API Key সঠিক নয়। Firebase Web App Config থেকে apiKey কপি করে Vercel Environment Variables-এ বসান।",
+    "auth/operation-not-allowed": "Firebase Authentication-এ Anonymous sign-in চালু নেই। Firebase Console → Authentication → Sign-in method থেকে এটি Enable করুন।"
     "auth/popup-blocked": "ব্রাউজার Google sign-in popup আটকে দিয়েছে। Redirect পদ্ধতিতে আবার চেষ্টা করুন।",
     "auth/popup-closed-by-user": "Google sign-in popup বন্ধ করা হয়েছে। আবার চেষ্টা করুন।",
     "auth/unauthorized-domain": "বর্তমান ডোমেইন Firebase Authentication-এর Authorized domains-এ যোগ করুন।",
