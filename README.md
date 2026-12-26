@@ -211,30 +211,42 @@ For project inquiries, collaborations, or professional conversations:
 
 ## Cloudflare Workers Deployment
 
-This project supports both Vercel and Cloudflare Workers. Keep their build commands separate:
+This project supports both Vercel and Cloudflare Workers. Keep their build pipelines separate.
 
 | Platform | Build command | Deploy command |
 | --- | --- | --- |
 | Vercel | `npm run build` | Managed by Vercel |
-| Cloudflare Workers | `npm run cf:build` | `npx wrangler deploy` |
+| Cloudflare Workers Builds | `npm run cf:build` | `npm run cf:deploy` |
 
-### Cloudflare dashboard settings
+### Cloudflare Workers Builds settings
 
-In the Cloudflare Workers & Pages build settings, use:
+In **Workers & Pages → your Worker → Settings → Builds**, configure:
 
-- **Root directory:** `/`
+- **Root directory:** `/` (repository root)
 - **Build command:** `npm run cf:build`
-- **Deploy command:** `npx wrangler deploy`
-- **Build output directory:** leave unset unless the dashboard explicitly requires one; Wrangler reads `.open-next/worker.js` and `.open-next/assets` from `wrangler.jsonc`.
+- **Deploy command:** `npm run cf:deploy`
+- **Build output directory:** leave empty; Wrangler reads `.open-next/worker.js` and `.open-next/assets` from `wrangler.jsonc`.
 
-Do not use `npm run build` as the Cloudflare build command together with `npx wrangler deploy`. The standard Next.js build creates `.next`, but Wrangler is configured to deploy the OpenNext Worker from `.open-next`. The Cloudflare adapter build (`npm run cf:build`) must run first to generate that output.
+Do not use `npm run build` as the Cloudflare Build command. That command only runs `next build` and creates `.next`; it does not generate the Cloudflare Worker bundle. The Cloudflare build must run `opennextjs-cloudflare build` first.
 
-### Local Cloudflare verification
+Use the adapter's deploy command (`opennextjs-cloudflare deploy`) rather than calling `wrangler deploy` directly in Workers Builds. The adapter handles the OpenNext deployment flow and remote cache population.
+
+### Local Cloudflare preview and deployment
 
 ```bash
 npm install
 npm run cf:build
-npx wrangler deploy
+npm run cf:preview
 ```
 
-The repository's GitHub Actions workflow verifies both the standard Next.js build and the Cloudflare OpenNext build. Cloudflare dashboard build settings are configured separately from this repository.
+To deploy locally in one command:
+
+```bash
+npm run cf:deploy:local
+```
+
+The `cf:deploy` script is intended for the separate Workers Builds Deploy command, because the Build command has already generated `.open-next`. The `cf:deploy:local` script builds and deploys in one step.
+
+### Keep Vercel unchanged
+
+Vercel should continue using `npm run build`. The standard Next.js build script is intentionally preserved; Cloudflare uses the separate `cf:build` script. This avoids changing the existing Vercel deployment pipeline.
