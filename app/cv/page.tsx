@@ -70,7 +70,8 @@ export default function CvPage() {
     if (redirectHandled.current) return;
     redirectHandled.current = true;
 
-    const { auth } = getFirebaseServices();\n    getRedirectResult(auth)
+    const { auth } = getFirebaseServices();
+    getRedirectResult(auth)
       .then(async (result) => {
         if (!result) return;
         setBusy(true);
@@ -91,15 +92,15 @@ export default function CvPage() {
 
         try {
           await saveDownload(details, result.user.uid);
-          setStatus("Google sign-in ও তথ্য সংরক্ষণ সফল হয়েছে।");
+          setStatus("Google sign-in ও তথ্য সংরক্ষণ সফল হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
           setError(false);
+          setReadyToDownload(true);
         } catch (saveError) {
           const issue = firebaseErrorMessage(saveError);
           console.error("CV Firestore save failed after Google redirect:", saveError);
           setStatus(`তথ্য সংরক্ষণ ব্যর্থ হয়েছে (${issue.code})। ${issue.message} তথ্য Firestore-এ সফলভাবে জমা না হওয়া পর্যন্ত CV ডাউনলোড বন্ধ থাকবে।`);
           setError(true);
         }
-        setReadyToDownload(false);
       })
       .catch((authError) => {
         const issue = firebaseErrorMessage(authError);
@@ -124,7 +125,6 @@ export default function CvPage() {
       return;
     }
     setReadyToDownload(true);
-    downloadCv();
   };
 
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -140,7 +140,8 @@ export default function CvPage() {
 
     setBusy(true);
     try {
-      const { auth } = getFirebaseServices();\n      const credential = await signInAnonymously(auth);
+      const { auth } = getFirebaseServices();\n      const { auth } = getFirebaseServices();
+      const credential = await signInAnonymously(auth);
       await finishDownload({
         name: name.trim(),
         email: email.trim().toLowerCase(),
@@ -170,6 +171,7 @@ export default function CvPage() {
 
     setBusy(true);
     try {
+      const { auth, googleProvider } = getFirebaseServices();
       window.sessionStorage.setItem("cv-download-consent", "yes");
       if (window.matchMedia("(max-width: 768px)").matches) {
         await signInWithRedirect(auth, googleProvider);
