@@ -19,7 +19,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Build Next.js application without Firebase deployment secrets
+      - name: Verify standard Next.js build (Vercel compatibility)
         run: npm run build
+      - name: Verify Cloudflare OpenNext build output
+        run: npm run cf:build
