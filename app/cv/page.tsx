@@ -31,6 +31,7 @@ function downloadCv() {
 }
 
 async function saveDownload(details: DownloadDetails, uid: string) {
+  const { db } = getFirebaseServices();
   await addDoc(collection(db, "cv_downloads"), {
     ...details,
     uid,
@@ -40,21 +41,24 @@ async function saveDownload(details: DownloadDetails, uid: string) {
 }
 
 function firebaseErrorMessage(error: unknown) {
-  const firebaseError = error as { code?: string; message?: string };
-  const code = firebaseError?.code || "unknown";
+  const issue = error as { code?: string; message?: string };
+  const code = issue?.code || "unknown";
   const messages: Record<string, string> = {
-    "auth/api-key-not-valid": "Firebase API Key গ্রহণ করা হয়নি। Vercel → Project Settings → Environment Variables-এ NEXT_PUBLIC_FIREBASE_API_KEY-এর Value সঠিক Firebase Web App apiKey কি না যাচাই করে নতুন Production Deployment করুন।",
-    "auth/invalid-api-key": "Firebase API Key সঠিক নয়। Firebase Web App Config থেকে apiKey কপি করে Vercel Environment Variables-এ বসান।",
-    "auth/operation-not-allowed": "Firebase Authentication-এ Anonymous sign-in চালু নেই। Firebase Console → Authentication → Sign-in method থেকে এটি Enable করুন।"
-    "auth/popup-blocked": "ব্রাউজার Google sign-in popup আটকে দিয়েছে। Redirect পদ্ধতিতে আবার চেষ্টা করুন।",
+    "auth/api-key-not-valid": "Firebase API Key গ্রহণ করা হয়নি। Vercel-এর Production Environment-এ NEXT_PUBLIC_FIREBASE_API_KEY-এর Value সঠিক Firebase Web App apiKey কি না যাচাই করে Redeploy করুন।",
+    "auth/invalid-api-key": "Firebase API Key সঠিক নয়। Firebase Console-এর Web App Config থেকে apiKey কপি করে Vercel-এ বসান।",
+    "auth/operation-not-allowed": "Firebase Authentication-এ Anonymous sign-in চালু নেই। Authentication → Sign-in method থেকে Anonymous Enable করুন।",
+    "auth/unauthorized-domain": "mohammadyasin.vercel.app ডোমেইনটি Firebase Authentication → Settings → Authorized domains-এ যোগ করুন।",
+    "auth/popup-blocked": "ব্রাউজার Google sign-in popup আটকে দিয়েছে। আবার চেষ্টা করুন; মোবাইলে Redirect ব্যবহার করা হবে।",
     "auth/popup-closed-by-user": "Google sign-in popup বন্ধ করা হয়েছে। আবার চেষ্টা করুন।",
-    "auth/unauthorized-domain": "বর্তমান ডোমেইন Firebase Authentication-এর Authorized domains-এ যোগ করুন।",
-    "permission-denied": "Firestore Rules থেকে ডেটা সংরক্ষণ অনুমোদিত হয়নি। firestore.rules Publish করুন।",
-    "firestore/permission-denied": "Firestore Rules থেকে ডেটা সংরক্ষণ অনুমোদিত হয়নি। firestore.rules Publish করুন।",
-    "unavailable": "Firestore সাময়িকভাবে সংযোগ পাচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।",
+    "permission-denied": "Firestore Rules ডেটা সংরক্ষণ অনুমোদন করেনি। Firebase Console-এ firestore.rules Publish হয়েছে কি না যাচাই করুন।",
+    "firestore/permission-denied": "Firestore Rules ডেটা সংরক্ষণ অনুমোদন করেনি। Firebase Console-এ firestore.rules Publish হয়েছে কি না যাচাই করুন।",
+    unavailable: "Firestore সাময়িকভাবে সংযোগ পাচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।",
     "auth/network-request-failed": "Firebase-এর সঙ্গে নেটওয়ার্ক সংযোগ ব্যর্থ হয়েছে।",
   };
-  return { code, message: messages[code] || firebaseError?.message || "অজানা Firebase সমস্যা। Firebase Console-এর সেটিংস পরীক্ষা করুন।" };
+  return {
+    code,
+    message: messages[code] || issue?.message || "অজানা Firebase সমস্যা। Firebase Console-এর Configuration পরীক্ষা করুন।",
+  };
 }
 
 export default function CvPage() {
@@ -78,56 +82,56 @@ export default function CvPage() {
       .then(async (result) => {
         if (!result) return;
         setBusy(true);
+
         const accepted = window.sessionStorage.getItem("cv-download-consent") === "yes";
         window.sessionStorage.removeItem("cv-download-consent");
         if (!accepted) {
-          setStatus("Google sign-in সফল হয়েছে, কিন্তু privacy consent পাওয়া যায়নি। সম্মতি দিয়ে আবার Download CV চাপুন।");
+          setStatus("Google sign-in হয়েছে, কিন্তু Privacy Notice-এর সম্মতি পাওয়া যায়নি। সম্মতি দিয়ে আবার চেষ্টা করুন।");
           setError(true);
           return;
         }
 
-        const details: DownloadDetails = {
-          name: result.user.displayName || "Google user",
-          email: result.user.email || "",
-          phone: result.user.phoneNumber || "",
-          method: "google",
-        };
-
         try {
-          await saveDownload(details, result.user.uid);
-          setStatus("Google sign-in ও তথ্য সংরক্ষণ সফল হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
+          await saveDownload({
+            name: result.user.displayName || "Google user",
+            email: result.user.email || "",
+            phone: result.user.phoneNumber || "",
+            method: "google",
+          }, result.user.uid);
+          setStatus("Google sign-in সফল এবং তথ্য Firestore-এ সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
           setError(false);
           setReadyToDownload(true);
         } catch (saveError) {
           const issue = firebaseErrorMessage(saveError);
           console.error("CV Firestore save failed after Google redirect:", saveError);
-          setStatus(`তথ্য সংরক্ষণ ব্যর্থ হয়েছে (${issue.code})। ${issue.message} তথ্য Firestore-এ সফলভাবে জমা না হওয়া পর্যন্ত CV ডাউনলোড বন্ধ থাকবে।`);
+          setStatus(`তথ্য সংরক্ষণ ব্যর্থ (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ আছে।`);
           setError(true);
+          setReadyToDownload(false);
         }
       })
       .catch((authError) => {
         const issue = firebaseErrorMessage(authError);
         console.error("Google redirect sign-in failed:", authError);
-        setStatus(`Google sign-in ব্যর্থ হয়েছে (${issue.code})। ${issue.message}`);
+        setStatus(`Google sign-in ব্যর্থ (${issue.code})। ${issue.message}`);
         setError(true);
+        setReadyToDownload(false);
       })
       .finally(() => setBusy(false));
   }, []);
 
-  const finishDownload = async (details: DownloadDetails, uid: string) => {
+  const saveAndContinue = async (details: DownloadDetails, uid: string) => {
     try {
       await saveDownload(details, uid);
-      setStatus("তথ্য সফলভাবে সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
+      setStatus("তথ্য সফলভাবে Firestore-এ সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
       setError(false);
+      setReadyToDownload(true);
     } catch (saveError) {
       const issue = firebaseErrorMessage(saveError);
       console.error("CV Firestore save failed:", saveError);
-      setStatus(`তথ্য সংরক্ষণ ব্যর্থ হয়েছে (${issue.code})। ${issue.message} Firestore-এ সফলভাবে জমা না হওয়া পর্যন্ত CV ডাউনলোড বন্ধ থাকবে।`);
+      setStatus(`তথ্য সংরক্ষণ ব্যর্থ (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ আছে।`);
       setError(true);
       setReadyToDownload(false);
-      return;
     }
-    setReadyToDownload(true);
   };
 
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -135,6 +139,7 @@ export default function CvPage() {
     setStatus("");
     setError(false);
     setReadyToDownload(false);
+
     if (!consent) {
       setStatus("CV ডাউনলোডের আগে Privacy Notice-এ সম্মতি দিন।");
       setError(true);
@@ -143,9 +148,9 @@ export default function CvPage() {
 
     setBusy(true);
     try {
-      const { auth } = getFirebaseServices();\n      const { auth } = getFirebaseServices();
+      const { auth } = getFirebaseServices();
       const credential = await signInAnonymously(auth);
-      await finishDownload({
+      await saveAndContinue({
         name: name.trim(),
         email: email.trim().toLowerCase(),
         phone: phone.trim(),
@@ -154,7 +159,7 @@ export default function CvPage() {
     } catch (authError) {
       const issue = firebaseErrorMessage(authError);
       console.error("CV anonymous sign-in failed:", authError);
-      setStatus(`Authentication ব্যর্থ হয়েছে (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ রাখা হয়েছে।`);
+      setStatus(`Authentication ব্যর্থ (${issue.code})। ${issue.message} তথ্য সংরক্ষণ না হওয়ায় CV ডাউনলোড বন্ধ আছে।`);
       setError(true);
       setReadyToDownload(false);
     } finally {
@@ -166,6 +171,7 @@ export default function CvPage() {
     setStatus("");
     setError(false);
     setReadyToDownload(false);
+
     if (!consent) {
       setStatus("Google দিয়ে চালিয়ে যাওয়ার আগে Privacy Notice-এ সম্মতি দিন।");
       setError(true);
@@ -176,6 +182,7 @@ export default function CvPage() {
     try {
       const { auth, googleProvider } = getFirebaseServices();
       window.sessionStorage.setItem("cv-download-consent", "yes");
+
       if (window.matchMedia("(max-width: 768px)").matches) {
         await signInWithRedirect(auth, googleProvider);
         return;
@@ -183,29 +190,19 @@ export default function CvPage() {
 
       const result = await signInWithPopup(auth, googleProvider);
       window.sessionStorage.removeItem("cv-download-consent");
-      await finishDownload({
+      await saveAndContinue({
         name: result.user.displayName || "Google user",
         email: result.user.email || "",
         phone: result.user.phoneNumber || "",
         method: "google",
       }, result.user.uid);
     } catch (authError) {
+      window.sessionStorage.removeItem("cv-download-consent");
       const issue = firebaseErrorMessage(authError);
       console.error("Google sign-in failed:", authError);
-      if (issue.code === "auth/popup-blocked" || issue.code === "auth/cancelled-popup-request") {
-        try {
-          window.sessionStorage.setItem("cv-download-consent", "yes");
-          await signInWithRedirect(auth, googleProvider);
-          return;
-        } catch (redirectError) {
-          const redirectIssue = firebaseErrorMessage(redirectError);
-          setStatus(`Google Redirect-ও ব্যর্থ হয়েছে (${redirectIssue.code})। ${redirectIssue.message}`);
-        }
-      } else {
-        window.sessionStorage.removeItem("cv-download-consent");
-        setStatus(`Google sign-in ব্যর্থ হয়েছে (${issue.code})। ${issue.message}`);
-      }
+      setStatus(`Google sign-in ব্যর্থ (${issue.code})। ${issue.message}`);
       setError(true);
+      setReadyToDownload(false);
     } finally {
       setBusy(false);
     }
@@ -243,7 +240,7 @@ export default function CvPage() {
               <span>I agree that my name, email address, and phone number may be stored to record this CV download. I have read the <Link href="/privacy">privacy notice</Link>.</span>
             </label>
             <button className="button-primary cv-submit" type="submit" disabled={busy || !consent}>
-              <FileDown size={16}/> {busy ? "PLEASE WAIT..." : "DOWNLOAD CV"} <ArrowUpRight size={15}/>
+              <ShieldCheck size={16}/> {busy ? "SAVING..." : "SAVE DETAILS & CONTINUE"} <ArrowUpRight size={15}/>
             </button>
           </form>
 
