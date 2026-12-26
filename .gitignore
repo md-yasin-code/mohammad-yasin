@@ -1,8 +1,11 @@
 node_modules/
 .next/
+.open-next/
+.wrangler/
 out/
 build/
 .env*
 !.env.example
+.dev.vars*
 .DS_Store
 *.log
