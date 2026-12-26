@@ -19,9 +19,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Build Next.js application
-        env:
-          NEXT_PUBLIC_FIREBASE_API_KEY: ci-build-placeholder
+        run: npm ci --no-audit --no-fund
+      - name: Build Next.js application without Firebase deployment secrets
         run: npm run build
