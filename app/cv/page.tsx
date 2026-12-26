@@ -200,12 +200,21 @@ export default function CvPage() {
       const { auth, googleProvider } = getFirebaseServices();
       window.sessionStorage.setItem("cv-download-consent", "yes");
 
-      if (window.matchMedia("(max-width: 768px)").matches) {
-        await signInWithRedirect(auth, googleProvider);
-        return;
+      // Prefer popup on mobile and desktop. Firebase documents redirect-flow
+      // failures in browsers that partition or block third-party storage.
+      let result;
+      try {
+        result = await signInWithPopup(auth, googleProvider);
+      } catch (popupError) {
+        const popupCode = (popupError as { code?: string })?.code;
+        if (popupCode === "auth/popup-blocked" || popupCode === "auth/operation-not-supported-in-this-environment") {
+          // Keep the consent marker for the redirect-return handler.
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        }
+        throw popupError;
       }
 
-      const result = await signInWithPopup(auth, googleProvider);
       window.sessionStorage.removeItem("cv-download-consent");
       await saveAndContinue({
         name: result.user.displayName || "Google user",
