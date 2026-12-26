@@ -70,8 +70,9 @@ export default function CvPage() {
     if (redirectHandled.current) return;
     redirectHandled.current = true;
 
-    const { auth } = getFirebaseServices();
-    getRedirectResult(auth)
+    Promise.resolve()
+      .then(() => getFirebaseServices().auth)
+      .then((auth) => getRedirectResult(auth))
       .then(async (result) => {
         if (!result) return;
         setBusy(true);
@@ -114,7 +115,7 @@ export default function CvPage() {
   const finishDownload = async (details: DownloadDetails, uid: string) => {
     try {
       await saveDownload(details, uid);
-      setStatus("তথ্য সফলভাবে সংরক্ষিত হয়েছে। CV ডাউনলোড শুরু হচ্ছে।");
+      setStatus("তথ্য সফলভাবে সংরক্ষিত হয়েছে। এখন নিচের Download CV বাটনে চাপুন।");
       setError(false);
     } catch (saveError) {
       const issue = firebaseErrorMessage(saveError);
