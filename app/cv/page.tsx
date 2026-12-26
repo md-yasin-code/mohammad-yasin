@@ -10,7 +10,7 @@ import {
   signInWithRedirect,
 } from "firebase/auth";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { auth, db, googleProvider } from "@/lib/firebase";
+import { getFirebaseServices } from "@/lib/firebase";
 
 const CV_FILE = "/assets/Mohammad_Yasin_Professional_CV_With_Photo.pdf";
 
@@ -70,7 +70,7 @@ export default function CvPage() {
     if (redirectHandled.current) return;
     redirectHandled.current = true;
 
-    getRedirectResult(auth)
+    const { auth } = getFirebaseServices();\n    getRedirectResult(auth)
       .then(async (result) => {
         if (!result) return;
         setBusy(true);
@@ -140,7 +140,7 @@ export default function CvPage() {
 
     setBusy(true);
     try {
-      const credential = await signInAnonymously(auth);
+      const { auth } = getFirebaseServices();\n      const credential = await signInAnonymously(auth);
       await finishDownload({
         name: name.trim(),
         email: email.trim().toLowerCase(),
