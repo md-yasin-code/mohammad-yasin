@@ -19,9 +19,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Verify standard Next.js build (Vercel compatibility)
+      - name: Build static site for Cloudflare Pages
         run: npm run build
-      - name: Verify Cloudflare OpenNext build output
-        run: npm run cf:build
+      - name: Verify Cloudflare Pages output
+        run: test -f out/index.html
