@@ -209,44 +209,30 @@ For project inquiries, collaborations, or professional conversations:
 
 </div>
 
-## Cloudflare Workers Deployment
+## Cloudflare Pages Deployment
 
-This project supports both Vercel and Cloudflare Workers. Keep their build pipelines separate.
+This repository is configured for **Cloudflare Pages** using Next.js static export. It is not configured for the OpenNext Workers runtime.
 
-| Platform | Build command | Deploy command |
-| --- | --- | --- |
-| Vercel | `npm run build` | Managed by Vercel |
-| Cloudflare Workers Builds | `npm run cf:build` | `npm run cf:deploy` |
+### Cloudflare Pages build settings
 
-### Cloudflare Workers Builds settings
+In **Workers & Pages → Create application → Pages → Connect to Git**, use:
 
-In **Workers & Pages → your Worker → Settings → Builds**, configure:
-
+- **Production branch:** `main`
 - **Root directory:** `/` (repository root)
-- **Build command:** `npm run cf:build`
-- **Deploy command:** `npm run cf:deploy`
-- **Build output directory:** leave empty; Wrangler reads `.open-next/worker.js` and `.open-next/assets` from `wrangler.jsonc`.
+- **Build command:** `npm run build`
+- **Build output directory:** `out`
 
-Do not use `npm run build` as the Cloudflare Build command. That command only runs `next build` and creates `.next`; it does not generate the Cloudflare Worker bundle. The Cloudflare build must run `opennextjs-cloudflare build` first.
+The `next.config.ts` file sets `output: "export"`, so Next.js writes the deployable static website to `out/`. The `wrangler.toml` file declares `pages_build_output_dir = "./out"` for Cloudflare Pages.
 
-Use the adapter's deploy command (`opennextjs-cloudflare deploy`) rather than calling `wrangler deploy` directly in Workers Builds. The adapter handles the OpenNext deployment flow and remote cache population.
+Do not use `.open-next/client`, `.open-next/assets`, `npx wrangler deploy`, or `opennextjs-cloudflare build` for this Pages project. Those belong to the separate Workers/OpenNext deployment flow.
 
-### Local Cloudflare preview and deployment
+### Cloudflare Pages environment variables
 
-```bash
-npm install
-npm run cf:build
-npm run cf:preview
-```
+Because the CV download page initializes Firebase in the browser, set the required `NEXT_PUBLIC_FIREBASE_API_KEY` in the Cloudflare Pages project under **Settings → Environment variables** for Production (and Preview if needed). The Firebase configuration values are embedded at build time, so trigger a new deployment after changing them. Also add the Pages hostname to Firebase Authentication → Authorized domains.
 
-To deploy locally in one command:
+### Static export notes
 
-```bash
-npm run cf:deploy:local
-```
-
-The `cf:deploy` script is intended for the separate Workers Builds Deploy command, because the Build command has already generated `.open-next`. The `cf:deploy:local` script builds and deploys in one step.
-
-### Keep Vercel unchanged
-
-Vercel should continue using `npm run build`. The standard Next.js build script is intentionally preserved; Cloudflare uses the separate `cf:build` script. This avoids changing the existing Vercel deployment pipeline.
+- All current routes (`/`, `/cv`, `/certificates`, and `/privacy`) are prerendered as static pages.
+- CV authentication and Firestore writes run in the browser through Firebase; they do not require a Next.js server runtime.
+- Next.js image optimization is disabled for static export, so images are served as static assets.
+- Vercel can continue to build this project with `npm run build`; the site design and application routes are unchanged.
